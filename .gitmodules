@@ -10,3 +10,6 @@
 [submodule "submodules/brotli"]
 	path = submodules/brotli
 	url = https://github.com/google/brotli.git
+[submodule "submodules/mimalloc"]
+	path = submodules/mimalloc
+	url = https://github.com/microsoft/mimalloc.git
