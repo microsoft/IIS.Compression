@@ -14,6 +14,7 @@
 // Windows Header Files:
 #include <windows.h>
 #include <stdlib.h>
+#include <string.h>
 
 // zlib Header Files:
 #include "zlib.h"
@@ -52,3 +53,12 @@ extern INT                              g_intFlushMode;
 extern BOOL                             g_fEnableZlibDeflate;
 extern HANDLE                           g_hEventLog;
 extern BOOL                             g_fEventRaised;
+extern BOOL                             g_useDefaultAllocator;
+
+// Allocator (mimalloc by default, CRT when g_useDefaultAllocator is set or mimalloc is unavailable)
+#define IISALLOC_DLL_NAME               L"iisalloc.dll"
+VOID  IisInitAllocator(VOID);
+PVOID IisAlloc(SIZE_T size);
+VOID  IisFree(PVOID ptr);
+PVOID IisZlibAlloc(PVOID opaque, UINT items, UINT size);
+VOID  IisZlibFree(PVOID opaque, PVOID address);

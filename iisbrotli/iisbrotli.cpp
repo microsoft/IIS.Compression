@@ -7,6 +7,9 @@ class BROTLI_CONTEXT
 {
 public:
 
+    static void* operator new(size_t size) noexcept { return IisAlloc(size); }
+    static void operator delete(void* ptr) noexcept { IisFree(ptr); }
+
     BROTLI_CONTEXT()
         : _pState(NULL),
           _op(BROTLI_OPERATION_PROCESS)
@@ -29,6 +32,8 @@ InitCompression(
     VOID
 )
 {
+    IisInitAllocator();
+
     g_hEventLog = RegisterEventSource(NULL,
                                       IISBROTLI_EVENT_SOURCE_NAME);
 
@@ -166,8 +171,8 @@ Compress(
     if (pContext->_pState == NULL)
     {
         // Create a BrotliEncoderState instance
-        pContext->_pState = BrotliEncoderCreateInstance(NULL,   // alloc_func
-                                                        NULL,   // free_func
+        pContext->_pState = BrotliEncoderCreateInstance(IisBrotliAlloc,   // alloc_func
+                                                        IisBrotliFree,   // free_func
                                                         NULL);  // opaque
         if (pContext->_pState == NULL)
         {
@@ -293,8 +298,8 @@ Compress2(
     if (pContext->_pState == NULL)
     {
         // Create a BrotliEncoderState instance
-        pContext->_pState = BrotliEncoderCreateInstance(NULL,   // alloc_func
-                                                        NULL,   // free_func
+        pContext->_pState = BrotliEncoderCreateInstance(IisBrotliAlloc,   // alloc_func
+                                                        IisBrotliFree,   // free_func
                                                         NULL);  // opaque
         if (pContext->_pState == NULL)
         {

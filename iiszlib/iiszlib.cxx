@@ -7,6 +7,9 @@ class ZLIB_CONTEXT
 {
 public:
 
+    static void* operator new(size_t size) noexcept { return IisAlloc(size); }
+    static void operator delete(void* ptr) noexcept { IisFree(ptr); }
+
     ZLIB_CONTEXT()
         : _fInitialized(FALSE),
           _fGzip(FALSE),
@@ -14,8 +17,8 @@ public:
           _memLevel(ZLIB_DEF_MEM_LEVEL),
           _flushMode(Z_NO_FLUSH)
     {
-        _strm.zalloc = Z_NULL;
-        _strm.zfree  = Z_NULL;
+        _strm.zalloc = IisZlibAlloc;
+        _strm.zfree  = IisZlibFree;
         _strm.opaque = Z_NULL;
 
         _strm.next_in = Z_NULL;
@@ -50,6 +53,8 @@ InitCompression(
     VOID
 )
 {
+    IisInitAllocator();
+
     g_hEventLog = RegisterEventSource(NULL,
                                       IISZLIB_EVENT_SOURCE_NAME);
 
