@@ -1,0 +1,13 @@
+; Copyright (c) Microsoft Corporation. All rights reserved.
+; Licensed under the MIT license.
+
+;  /\_/\
+; ( o.o )  < mi_malloc keeps this cat well fed
+;  > ^ <
+
+LIBRARY iisalloc
+
+EXPORTS
+
+    mi_malloc
+    mi_free

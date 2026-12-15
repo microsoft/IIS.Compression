@@ -96,6 +96,13 @@
               <RegistryValue Name="TypesSupported" Type="integer" Value="7"/>
             </RegistryKey>
           </Component>
+          <Component Id="IisAlloc" Guid="A5438007-13F5-4384-BC4E-340720560BAF" Bitness="$(var.Bitness)">
+            <File Id="IisAllocDll"
+                  Name="iisalloc.dll"
+                  Source="$(var.NeutralBinRoot)\iisalloc.dll"
+                  DiskId="1"
+                  Vital="yes" />
+          </Component>
           <Component Id="License" Guid="399719BA-8F33-4B40-8B24-290946BA18D7" Bitness="$(var.Bitness)">
             <File Id="LicenseFile"
                   ShortName="license.rtf"
@@ -158,6 +165,13 @@
                   DiskId="1"
                   Vital="yes" />
           </Component>
+          <Component Id="IisAlloc32" Guid="25A44BB5-A290-416C-B875-2D59F0A7137C" Bitness="always32">
+            <File Id="IisAllocDll32"
+                  Name="iisalloc.dll"
+                  Source="$(var.NeutralWOW64BinRoot)\iisalloc.dll"
+                  DiskId="1"
+                  Vital="yes" />
+          </Component>
         </Directory>
       </Directory>
     </StandardDirectory>
@@ -182,6 +196,7 @@
     <Feature Id="IisCompressionFeature" Title="!(loc.IisCompressionTitle)" Description="!(loc.IisCompressionDescription)" Level="1">
       <ComponentRef Id="IisZlib"/>
       <ComponentRef Id="IisBrotli"/>
+      <ComponentRef Id="IisAlloc"/>
       <ComponentRef Id="License"/>
       <ComponentRef Id="ThirdPartyNotices"/>
       <ComponentRef Id="Readme"/>
@@ -189,6 +204,7 @@
       <?if $(var.IsWin64)=yes ?>
       <ComponentRef Id="IisZlib32"/>
       <ComponentRef Id="IisBrotli32"/>
+      <ComponentRef Id="IisAlloc32"/>
       <ComponentRef Id="DiscoverabilityKeyWow"/>
       <?endif ?>
     </Feature>

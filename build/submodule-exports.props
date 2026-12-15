@@ -16,6 +16,7 @@
   <PropertyGroup>
     <_SubmoduleZlibPath>$(IIS-Compression)submodules\zlib</_SubmoduleZlibPath>
     <_SubmoduleBrotliPath>$(IIS-Compression)submodules\brotli</_SubmoduleBrotliPath>
+    <_SubmoduleMimallocPath>$(IIS-Compression)submodules\mimalloc</_SubmoduleMimallocPath>
     <_SubmoduleZlibHeaderPath>$(_SubmoduleZlibPath)\zlib.h</_SubmoduleZlibHeaderPath>
     <_SubmoduleBrotliHeaderPath>$(_SubmoduleBrotliPath)\c\include\brotli\encode.h</_SubmoduleBrotliHeaderPath>
   </PropertyGroup>
@@ -23,6 +24,7 @@
   <PropertyGroup>
     <SubmoduleZlib Condition="$(SubmoduleZlib) == '' AND Exists('$(_SubmoduleZlibHeaderPath)')">$(_SubmoduleZlibPath)</SubmoduleZlib>
     <SubmoduleBrotli Condition="$(SubmoduleBrotli) == '' AND Exists('$(_SubmoduleBrotliHeaderPath)')">$(_SubmoduleBrotliPath)</SubmoduleBrotli>
+    <SubmoduleMimalloc Condition="$(SubmoduleMimalloc) == ''">$(_SubmoduleMimallocPath)</SubmoduleMimalloc>
   </PropertyGroup>
 
   <Import Condition="$(IIS-Common) == '' AND Exists('$(_IIS-CommonExportsPath)')" Project="$(_IIS-CommonExportsPath)" />
